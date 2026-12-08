@@ -22,6 +22,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # The upload can finish before the Pages API can see its artifact.
+      - name: Allow Pages artifact metadata to become visible
+        run: sleep 15
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
